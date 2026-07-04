@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
     # Create tables
     from app.core.database import Base
-    from app.models import *  # noqa: F401, F403
+    import app.models  # noqa: F401 — registers all models with Base.metadata
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
